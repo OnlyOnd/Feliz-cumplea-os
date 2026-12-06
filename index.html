@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#160923" />
+  <meta name="description" content="Un pequeño universo mágico para mi pequeña Boo." />
+  <title>Un regalo para mi pequeña Boo 💜</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow glow-one" aria-hidden="true"></div>
+  <div class="ambient-glow glow-two" aria-hidden="true"></div>
+  <div class="flora flora-left" aria-hidden="true"><span>✿</span><i>❀</i><b>✿</b></div>
+  <div class="flora flora-right" aria-hidden="true"><span>❀</span><i>✿</i><b>❀</b></div>
+  <button class="butterfly butterfly-one" type="button" aria-label="Tocar mariposa mágica">
+    <span class="butterfly-wings" aria-hidden="true">🦋</span>
+  </button>
+  <button class="butterfly butterfly-two" type="button" aria-label="Tocar mariposa mágica">
+    <span class="butterfly-wings" aria-hidden="true">🦋</span>
+  </button>
+  <div id="stars" aria-hidden="true"></div>
+  <div id="particles" aria-hidden="true"></div>
+  <div class="birthday-balloons" id="birthdayBalloons" aria-hidden="true"></div>
+  <div class="wish-effects" id="wishEffects" aria-hidden="true"></div>
+  <button class="shooting-star" id="shootingStar" type="button" aria-label="Atrapar la estrella fugaz" hidden>
+    <span class="shooting-star-core" aria-hidden="true">✦</span>
+  </button>
+
+  <header class="topbar">
+    <button class="brand" id="brandHome" type="button" aria-label="Volver a los regalos">
+      <span>💜</span> Regalo de mi pequeña Boo <span>♡</span>
+    </button>
+    <div class="music-wrap">
+      <button class="music-toggle" id="musicToggle" type="button" aria-label="Activar música" aria-pressed="false">
+        <span class="music-icon">♫</span><span id="musicLabel">Música: desactivada</span><span class="music-play" aria-hidden="true">▶</span>
+      </button>
+      <button class="music-settings" id="musicSettings" type="button" aria-label="Ajustes de música" aria-expanded="false" aria-controls="musicPanel">⚙</button>
+      <div class="music-panel" id="musicPanel" hidden>
+        <label for="musicVolume">Volumen <span id="volumeValue">45%</span></label>
+        <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.45" />
+        <p id="musicStatus" role="status">La música solo empieza cuando la activas.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="landing screen active" id="landing">
+    <h1>Feliz cumpleaños,<br /><span>mi pequeña Boo</span><i class="heart">♡</i></h1>
+    <div class="ornament" aria-hidden="true"><span></span><b>♡</b><span></span></div>
+    <p class="subtitle">Hoy celebro, este día y todos los que nos harán falta más adelante.<br />Preparé algo muy especial para ti...</p>
+
+    <button class="gift-button" id="giftButton" type="button" aria-label="Abrir mi regalo">
+      <span class="gift-halo"></span>
+      <span class="gift-sparkle sparkle-a" aria-hidden="true">✦</span>
+      <span class="gift-sparkle sparkle-b" aria-hidden="true">✧</span>
+      <span class="gift-sparkle sparkle-c" aria-hidden="true">✦</span>
+      <span class="gift-arrival" id="giftArrival" aria-hidden="true">
+        <span class="gift-box" id="giftBox">
+          <span class="gift-inner-glow"></span>
+          <span class="gift-lid">
+            <span class="lid-ribbon"></span>
+            <span class="lid-bow"><span class="bow-knot"></span></span>
+            <span class="bow-tail bow-tail-left"></span>
+            <span class="bow-tail bow-tail-right"></span>
+          </span>
+          <span class="gift-body">
+            <span class="horizontal-ribbon"></span>
+            <span class="vertical-ribbon"></span>
+            <span class="box-moon">☾</span>
+            <span class="box-star box-star-one">✦</span>
+            <span class="box-star box-star-two">✧</span>
+            <span class="front-heart">♡</span>
+            <span class="gift-glint"></span>
+          </span>
+        </span>
+        <span class="gift-shadow"></span>
+      </span>
+      <span class="gift-cta">♡ Abrir mi regalo ♡</span>
+    </button>
+    <div class="tap-hint" id="tapHint" aria-hidden="true"><span>⌄</span></div>
+    <button class="wish-prompt" id="wishPrompt" type="button">✨ Deseo de cumpleaños ♡</button>
+    <div class="bottom-note">CON TODO MI AMOR <span>♡</span></div>
+  </main>
+
+  <section class="reveal screen" id="reveal" aria-hidden="true">
+    <div class="reveal-kicker">CUATRO DETALLES HECHOS PARA TI</div>
+    <h2>Aquí están<br /><em>tus regalos...</em></h2>
+    <div class="ornament reveal-ornament" aria-hidden="true"><span></span><b>♡</b><span></span></div>
+    <p class="reveal-copy">Cada uno guarda algo muy especial que te había prometido.<br />Toca uno para descubrirlo.</p>
+    <div class="gift-items">
+      <button class="gift-item" type="button" data-gift="video">
+        <span class="item-icon video-icon" aria-hidden="true">🎬</span><span class="item-title">Nuestro video ♡</span><span class="item-status">En preparación</span>
+      </button>
+      <button class="gift-item" type="button" data-gift="drawing">
+        <span class="item-icon drawing-icon" aria-hidden="true">🖼️</span><span class="item-title">Un dibujo para ti ♡</span><span class="item-status">En preparación</span>
+      </button>
+      <button class="gift-item" type="button" data-gift="story">
+        <span class="item-icon story-icon" aria-hidden="true">📖</span><span class="item-title">Nuestro cuento ♡</span><span class="item-status">En preparación</span>
+      </button>
+      <button class="gift-item" type="button" data-gift="letter">
+        <span class="item-icon letter-icon" aria-hidden="true">💌</span><span class="item-title">Una carta de amor ♡</span><span class="item-status">En preparación</span>
+      </button>
+    </div>
+    <button class="wish-close final-message-prompt" id="finalMessagePrompt" type="button" aria-haspopup="dialog">Un último mensajito ♡</button>
+    <button class="back-button" id="backButton" type="button">↶ Volver a la caja de regalo ♡</button>
+  </section>
+
+  <section class="detail-screen screen" id="detailScreen" aria-hidden="true">
+    <article class="gift-detail video-detail" data-detail="video" hidden>
+      <button class="back-button detail-back" type="button" data-back-to-gifts>♡ Volver a los regalos</button>
+      <div class="detail-layout">
+        <div class="ornate-frame video-frame">
+          <div class="frame-corner frame-corner-one">✿</div><div class="frame-corner frame-corner-two">✿</div>
+          <iframe id="ourVideo" title="Video de cumpleaños para mi pequeña Boo" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy" hidden></iframe>
+          <div class="media-placeholder" id="videoPlaceholder"><span class="placeholder-icon">▶</span><strong>Nuestro video</strong><span>El video se reproducirá aquí desde Google Drive.</span></div>
+        </div>
+        <div class="detail-copy">
+          <div class="reveal-kicker">UN RECUERDO PARA SIEMPRE</div>
+          <h2>Nuestro video <em>♡</em></h2>
+          <div class="ornament detail-ornament" aria-hidden="true"><span></span><b>♡</b><span></span></div>
+          <p>Te amo, mi amor. Sé que no estás emocionada con tu cumpleaños, pero este regalo lo hice para ti...<br />con todo el amor de tu esposo. ♡</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="gift-detail drawing-detail" data-detail="drawing" hidden>
+      <button class="back-button detail-back" type="button" data-back-to-gifts>♡ Volver a los regalos</button>
+      <div class="detail-layout">
+        <div class="ornate-frame drawing-frame">
+          <button class="artwork-zoom" id="drawingZoom" type="button" aria-label="Ampliar el dibujo" hidden>
+            <img id="drawingImage" alt="Dibujo hecho para mi pequeña Boo" />
+          </button>
+          <div class="media-placeholder" id="drawingPlaceholder"><span class="placeholder-icon">♡</span><strong>Un dibujo para ti</strong><span>Cuando esté terminado, guarda tu dibujo como:</span><code>assets/images/dibujo.jpeg</code></div>
+        </div>
+        <div class="detail-copy">
+          <div class="reveal-kicker">HECHO CON TODO MI AMOR</div>
+          <h2>Un dibujo<br /><em>para ti ♡</em></h2>
+          <div class="ornament detail-ornament" aria-hidden="true"><span></span><b>♡</b><span></span></div>
+          <p>No soy bueno dibujando, pero lo hice con mucho cariño para ti.</p>
+          <p class="media-status" id="drawingStatus" role="status">Este regalo estará aquí cuando el dibujo esté terminado.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="gift-detail story-detail" data-detail="story" hidden>
+      <button class="back-button detail-back" type="button" data-back-to-gifts>♡ Volver a los regalos</button>
+      <div class="detail-copy story-heading">
+        <div class="reveal-kicker">UN CUENTO SOLO NUESTRO</div>
+        <h2>Nuestra pequeña<br /><em>historia ♡</em></h2>
+        <div class="ornament detail-ornament" aria-hidden="true"><span></span><b>♡</b><span></span></div>
+      </div>
+      <template id="storySource">
+        <p>Había una vez, en lo más profundo del bosque, un hormiguero donde vivía Bob, una pequeña hormiga trabajadora cuya única labor era servirle a la reina. Había muchísimas más hormigas, pero todas parecían no tener vida, y no se veían como una familia, ya que solo se limitaban a hacer su trabajo sin pestañear. Ninguna hormiga, además de Bob, se detenía a pensar qué hacía con la vida que se le había dado, pues no tenía otro propósito que servir.</p>
+        <p>Un día, Bob estaba trabajando con normalidad, como todos los días, en la fila que le correspondía, llevando alimento a la reina. Cuando, a lo lejos, vio a una hormiga atrapada bajo una roca, Bob se dio cuenta de que, sin importar cuánto pidiera ayuda, nadie se acercaba a socorrerla. Entonces, Bob tomó la iniciativa sin pensarlo dos veces. Corrió hacia donde se encontraba la hormiga e intentó mover la roca, pero era demasiado pesada para hacerlo solo. La hormiga estaba malherida y no tenía fuerzas para ayudarlo a moverla.</p>
+        <p>Bob pidió ayuda a sus compañeras, pero todas siguieron su camino sin ninguna pizca de empatía. Bob continuó moviendo la roca sin descanso, una y otra vez, sin rendirse, hasta que, en un momento de muchísimo esfuerzo y dolor en el cuerpo, logró moverla un poco, lo suficiente para que la hormiga pudiera salir.</p>
+        <p>Entonces, aquella hormiga, muy agradecida, le regaló una piedra muy brillante. A sus ojos, era algo hermoso, ya que nadie nunca se había detenido a darle algo. Aquella piedra preciosa, que brillaba con el sol, lo cautivó demasiado, y la guardó.</p>
+        <p>Bob no quería perder la oportunidad de hacer un amigo, así que quiso hablarle a la hormiga, pero ella se fue sin más, sin prestarle mucha atención, y siguió trabajando, así de malherida como estaba.</p>
+        <p>Bob ya estaba a punto de continuar con su trabajo cuando llegaron dos hormigas grandes y robustas, que eran las que protegían directamente a la reina y supervisaban a las hormigas trabajadoras. Entonces, rodearon a Bob, ya que se había salido de su fila y había abandonado su trabajo. Le dijeron que lo iban a ejecutar allí mismo, pues no querían holgazanes.</p>
+        <p>Cuando Bob quiso explicar que lo había hecho porque estaba ayudando a otra hormiga, lo interrumpieron y le dijeron que no importaba la razón: él no podía abandonar su trabajo.</p>
+        <p>Cuando estuvieron a punto de matar a Bob, a lo lejos se escucharon muchísimas pisadas que venían de la selva. Cada vez eran mucho más fuertes. Entonces, detrás de los matorrales, salió un millar de hormigas amarillas que venían a arrebatarles a las hormigas negras su propiedad y también a secuestrar a la reina, para que siguiera dando a luz a muchas más hormigas trabajadoras y esclavizarlas.</p>
+        <p>Rodearon todo el hormiguero y comenzaron a matar a las hormigas que se negaban a cooperar. Las corpulentas hormigas de la reina, al ver aquello, salieron rápidamente a luchar contra las hormigas rojas, pero eran tantas que sus esfuerzos fueron en vano. El hormiguero quedó oficialmente en manos de las hormigas rojas, que se habían apoderado del hogar de las negras.</p>
+        <p>Bob, que estaba bastante lejos del hormiguero, vio cómo lastimaban a todas las hormigas, pero no podía hacer nada, ya que su final iba a ser igual que el de los guardianes. Solo pudo esconderse en un pequeño hueco improvisado que él mismo hizo, pues las hormigas rojas rondaban muy cerca de él y estaban montando guardia día y noche para que ninguna de aquellas hormigas escapara del lugar.</p>
+        <p>Pasaron las horas y se convirtieron en días. Bob estaba sin fuerzas ni energía, ya que se estaba muriendo de hambre. No podía escapar, aunque no estuviera muy lejos de la entrada a la selva.</p>
+        <p>Entonces, de un momento a otro, todo se convirtió en un caos, pues de los arbustos había salido un oso hormiguero que llegó atraído por la cantidad de hormigas que había en aquel lugar. Dicho oso comenzó a darse un gran festín con todas las hormigas que podía comer. Todas trataban de escapar, pero sus intentos eran inútiles: terminaban dentro del estómago del oso.</p>
+        <p>Bob, al ver la escena, salió de su escondite como pudo, ya que sus patitas no le daban para caminar. Con las pocas fuerzas que le quedaban, corrió hacia la selva sin mirar atrás, dejando el único lugar que había podido llamar hogar.</p>
+        <p>Mientras Bob corría sin descanso, de un momento a otro cayó al suelo por el esfuerzo físico y quedó desmayado. Al rato, cuando despertó, se llevó la sorpresa de que otros animalitos, como unos bichitos y unas lombrices, lo habían ayudado, llevándolo a un lugar seguro.</p>
+        <p>Allí también conoció a una mariposa con hermosas alas que deslumbraban con los rayos del sol. Los animalitos le dieron algo de comer, ya que llevaba mucho tiempo sin probar alimento.</p>
+        <p>Bob, muy agradecido y contento con sus nuevos amigos, les contó lo que le había sucedido a su hormiguero. Los bichitos solo escucharon su impactante historia y sabían que él era un luchador por haber sobrevivido a todo aquello.</p>
+        <p>Sin embargo, los animalitos no podían quedarse con él, ya que cada uno tenía su casita y su familia, y estaban de paso. Entonces, Bob, muy agradecido con sus nuevos amigos, les deseó buen viaje, y él también siguió su camino por su lado.</p>
+        <p>Cuando quedó solo en el bosque, vio lo inmenso que era y no pudo evitar sentirse abrumado por aquel lugar tan vasto. Después de días de caminar y caminar, estaba muy cansado y no había encontrado ningún lugar donde quedarse. Pero no se rindió: siguió y siguió caminando, sin descanso.</p>
+        <p>Horas después, vio a lo lejos un nuevo hormiguero en una colina. Cuando iba a salir corriendo de la felicidad, observó que era un hormiguero de hormigas rojas. Entonces, Bob se detuvo en seco y se quedó alojado en un árbol cerca de donde se encontraba el hormiguero, observando a las hormigas y todo lo que hacían.</p>
+        <p>Por suerte, en aquel árbol había suficiente comida para que Bob pudiera alimentarse sin problemas.</p>
+        <p>Con el pasar del tiempo, Bob quedó sorprendido, ya que aquellas hormigas convivían con otras especies de insectos y se ayudaban mutuamente. Estaba confundido y sorprendido de que ese lugar fuera real. Todos se trataban con respeto y se ayudaban entre sí.</p>
+        <p>Al rato, Bob vio cómo el cielo comenzó a oscurecerse y las nubes cubrieron toda la selva. A los segundos, cerca de Bob, cayó una gota de agua y luego otra. Al ver aquello, Bob se dio cuenta de que esas hormigas iban a terminar muriendo, ya que el hormiguero se iba a inundar y ellas estaban dentro.</p>
+        <p>Bob tomó valor, agarró una hoja y, con miedo, saltó al vacío. La hoja no cayó; comenzó a planear en el aire. Desde arriba, miró todo el caos que había y no pudo evitar recordar lo que había sucedido en su hormiguero. Pero esta vez sí tenía la oportunidad de hacer algo para salvarlas, aunque no las conociera.</p>
+        <p>La lluvia cada vez se intensificaba mucho más, y Bob comenzaba a caer mucho más rápido. Mientras más gotas de agua caían, más rápido descendía, hasta que ya no pudo mantenerse en el aire y cayó rápidamente al suelo. Gracias a que había mucho viento, no murió en la caída.</p>
+        <p>Bob, al tocar el suelo y sin soltar la hoja, corrió con todas sus fuerzas hacia el hormiguero. Al llegar a la entrada, saltó y selló la abertura con la hoja, impidiendo la entrada del agua y salvando así a todas las hormigas que estaban dentro.</p>
+        <p>Una vez dentro, como la luz ya no entraba, todo quedó oscuro. Bob pensó que hasta allí había llegado, que moriría en aquel lugar. En la oscuridad, solo se lograban apreciar las antenitas de las hormigas que se acercaban.</p>
+        <p>De un momento a otro, Bob fue alzado por una multitud que celebraba que su nuevo héroe los había salvado. Desde ese momento, Bob sintió que había encontrado su hogar: un lugar donde sí lo aceptaron y le dieron el sitio que merecía.</p>
+        <p>Muy contento con su nueva familia, Bob convivía con otros animales y con las hormigas. Cuando, a lo lejos, vio que desde la selva salió corriendo una hormiga roja, muy alterada. Sin poder decir ni hacer nada, la hormiga fue absorbida por una larga trompa que salía de los matorrales de la selva.</p>
+        <p>Había llegado el oso hormiguero, que había seguido a la hormiga hasta aquel nuevo lugar, donde se daría su festín.</p>
+        <p>Todos, al ver aquello, salieron corriendo en todas direcciones, golpeándose unos a otros. Bob, al recordar lo que les había pasado a las otras hormigas, dijo que ya no quería huir, que lucharía por aquel hogar que sí lo había aceptado tal como era y que ahora era su nueva familia.</p>
+        <p>Entonces, Bob, con mucha determinación, le pidió a una mariquita que estaba cerca que lo acercara al oso. La mariquita, aunque no quería, no tenía otra opción. Así que lo alzó en el aire y, cuando estaba muy cerca de él, lo soltó.</p>
+        <p>El oso, al ver a la mariquita, apuntó su trompa hacia la hormiga que caía en el aire. Entonces, cuando Bob entró dentro de la trompa del oso, se agarró como pudo y comenzó a morderlo por dentro.</p>
+        <p>El oso no podía aguantar el dolor que sentía y trataba de absorberlo rápidamente, pero Bob no se soltaba y seguía haciéndole bastante daño. Sin embargo, Bob ya no aguantaba mucho más tiempo y estuvo a punto de soltarse cuando vio que, dentro de la piedra preciosa que llevaba, se estaba agrietando.</p>
+        <p>Entonces, salió una pequeña hormiga. No era una roca: ¡era un huevito!</p>
+        <p>Bob sabía que todavía no podía rendirse, pero ya era muy difícil sostenerse. En ese momento, se escucharon los gritos de las hormigas rojas, que salieron corriendo hacia donde estaba el oso hormiguero. Entre todas, comenzaron a morderlo por todas partes, sin descanso. Eran demasiadas, y el oso no podía aguantar el dolor.</p>
+        <p>Lo único que pudo hacer fue expulsar con fuerza a Bob por los aires, junto con la pequeña hormiga, y salir corriendo.</p>
+        <p>Bob solo pudo sostener con fuerza a la hormiguita y caer en picada hacia el suelo. Entonces, fue agarrado en plena caída por la mariposa que se había hecho amiga suya en la selva.</p>
+        <p>Bob vio aquellas hermosas alas deslumbrar con la luz del sol, reflejándole en el rostro.</p>
+        <p>Cuando el oso se fue, todos festejaron la valentía de Bob. Sin quererlo, Bob se convirtió en el héroe de aquel lugar, y todos lo respetaban y lo querían mucho...</p>
+        <p>Y vivieron felices para siempre.</p>
+      </template>
+      <div class="storybook" id="storybook">
+        <div class="book-cover"><span>✦</span><strong>Nuestra pequeña historia</strong><i>♡</i></div>
+        <div class="book-pages">
+          <div class="book-page" id="storyPage">
+            <h3>Para mi pequeña Boo</h3>
+            <div class="story-text" id="storyText" aria-live="polite"></div>
+            <span class="page-number" id="pageNumber"></span>
+          </div>
+        </div>
+      </div>
+      <nav class="story-controls" id="storyControls" aria-label="Páginas del cuento" hidden>
+        <button class="story-page-button" id="previousStoryPage" type="button" aria-label="Página anterior">‹</button>
+        <span class="story-progress" id="storyProgress" aria-live="polite"></span>
+        <button class="story-page-button" id="nextStoryPage" type="button" aria-label="Página siguiente">›</button>
+      </nav>
+      <audio class="story-audio" id="storyAudio" controls preload="metadata" aria-label="Escuchar el cuento" hidden>
+        <source src="assets/audio/cuentoavoz.mp3" type="audio/mpeg" />
+      </audio>
+      <button class="magic-button" id="openStory" type="button" aria-expanded="false">Abrir nuestro cuento ♡</button>
+    </article>
+
+    <article class="gift-detail letter-detail" data-detail="letter" hidden>
+      <button class="back-button detail-back" type="button" data-back-to-gifts>♡ Volver a los regalos</button>
+      <div class="detail-copy letter-heading">
+        <div class="reveal-kicker">UNAS PALABRAS DESDE EL CORAZÓN</div>
+        <h2>Una carta para<br /><em>mi pequeña Boo ♡</em></h2>
+      </div>
+      <div class="letter-stage" id="letterStage">
+        <button class="envelope" id="openLetter" type="button" aria-label="Abrir la carta" aria-expanded="false">
+          <span class="envelope-back"></span><span class="envelope-flap"></span><span class="envelope-seal">♡</span>
+          <span class="envelope-front"></span><span class="envelope-label">Para mi pequeña Boo</span>
+        </button>
+        <article class="letter-paper" id="letterPaper" aria-hidden="true">
+          <h3>Hola, mi amor.</h3>
+          <div class="letter-text" id="letterText">
+            <p>Feliz cumpleaños, mi pequeña. ❤️</p>
+            <p>Hoy Dios me ha dado la dicha y la fortuna de poder disfrutar de este hermoso día a tu lado. Un día tan especial para ti, para nosotros, y que me llena el corazón de felicidad, porque tengo el privilegio de ser yo quien te acompañe, quien esté a tu lado y quien pueda recordarte lo maravillosa y especial que eres para mí.</p>
+            <p>Gracias por haberte fijado en mí, por haber elegido a alguien que, antes de conocerte, no sabía realmente lo que significaba sentir el amor. Llegaste a mi vida y, poco a poco, con tu cariño, tu paciencia y tu forma tan hermosa de amarme, fuiste dándole forma a mi corazón. Me enseñaste a sentir cosas que jamás imaginé, a encontrar felicidad momentos tan lindos que hemos vivido.</p>
+            <p>con todo el tiempo que hemos tenido juntos no me cave duda que tu eres la mujer con la que quiero vivir toda mi vida, y formemos nuestra familia, siempre tratare de hacerte feliz o acompañarte cuando te sientas mal.</p>
+            <p>Tengo una dicha inmensa de ser esa persona en la que confías, tu compañero de vida, tu refugio y, si Dios me lo permite, el amor de tu vida. No sabes cuánto significa para mí que me permitas ocupar un lugar en tu corazón.</p>
+            <p>te amo mucho mi amor, gracias nuevamente por amarme tanto, no defraudare nuestro amor, hare lo que sea necesario para llegar a casa, a tus brazos.. Y aunque a veces la distancia, el tiempo o las circunstancias intenten poner obstáculos en nuestro camino, mi corazón siempre tendrá claro hacia dónde quiere ir, hacia ti.</p>
+            <p>Feliz cumpleaños, mi vida. ❤️</p>
+          </div>
+          <p class="letter-signoff">Con todo mi amor, ♡</p>
+        </article>
+      </div>
+      <p class="letter-hint" id="letterHint">Toca el sobre para abrir tu carta</p>
+    </article>
+  </section>
+
+  <dialog class="drawing-dialog" id="drawingDialog" aria-label="Vista ampliada del dibujo">
+    <button class="modal-close" id="closeDrawing" type="button" aria-label="Cerrar dibujo">×</button>
+    <img id="lightboxImage" alt="Dibujo ampliado hecho para mi pequeña Boo" />
+    <p class="drawing-caption" id="drawingCaption" aria-label="jeje perdon no podia revelar la sorpresa"></p>
+  </dialog>
+
+  <dialog class="wish-dialog" id="wishDialog" aria-labelledby="wishTitle">
+    <article class="wish-card">
+      <span class="wish-card-star" aria-hidden="true">✦</span>
+      <span class="wish-card-heart wish-card-heart-one" aria-hidden="true">♡</span>
+      <span class="wish-card-heart wish-card-heart-two" aria-hidden="true">♡</span>
+      <h2 id="wishTitle">Mi deseo para ti ♡</h2>
+      <div class="wish-card-ornament" aria-hidden="true"><span></span><b>♡</b><span></span></div>
+      <p class="wish-message" id="wishMessage" aria-label="Deseo siempre estar a tu lado y nunca perderte."></p>
+      <button class="wish-close" id="closeWish" type="button">Cerrar</button>
+    </article>
+  </dialog>
+
+  <dialog class="wish-dialog final-message-dialog" id="finalMessageDialog" aria-labelledby="finalMessageTitle" aria-describedby="finalMessageText">
+    <article class="wish-card final-message-card">
+      <div class="final-heart-effects" id="finalHeartEffects" aria-hidden="true"></div>
+      <span class="wish-card-star" aria-hidden="true">✦</span>
+      <h2 id="finalMessageTitle">Un último mensaje ♡</h2>
+      <div class="wish-card-ornament" aria-hidden="true"><span></span><b>♡</b><span></span></div>
+      <p class="wish-message final-message-text" id="finalMessageText" aria-label="Mi amor, llegamos al final de tu regalo. Discúlpame por entregártelo tan tarde. Te amo mucho, mi amor. Feliz cumpleaños. Gracias por compartir tu vida conmigo. Con todo mi amor, tu esposo Carlos M, para mi esposa Haylen F. ♡"></p>
+      <button class="wish-close" id="closeFinalMessage" type="button">Cerrar mensaje</button>
+    </article>
+  </dialog>
+
+  <audio id="backgroundMusic" loop preload="none"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
